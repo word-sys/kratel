@@ -41,7 +41,6 @@ func DefaultShopSettings() ShopSettings {
 var supportedLocales = map[string]bool{
 	"en": true,
 	"tr": true,
-	"ar": true,
 	"es": true,
 	"de": true,
 	"zh": true,
