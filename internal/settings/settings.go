@@ -44,6 +44,8 @@ var supportedLocales = map[string]bool{
 	"es": true,
 	"de": true,
 	"zh": true,
+	"fr": true,
+	"it": true,
 }
 
 var supportedLabelLayouts = map[string]bool{
