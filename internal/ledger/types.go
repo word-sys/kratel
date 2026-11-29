@@ -170,9 +170,11 @@ func (s *Service) resolveItemTx(ctx context.Context, tx *sql.Tx, itemID int64, r
 		}
 		err := tx.QueryRowContext(
 			ctx,
-			`SELECT id FROM items WHERE (barcode IS NOT NULL AND UPPER(barcode) = UPPER(?)) OR UPPER(sku) = UPPER(?)
+			`SELECT id FROM items WHERE barcode = ? COLLATE NOCASE
 			 UNION ALL
-			 SELECT item_id FROM item_aliases WHERE UPPER(code) = UPPER(?)
+			 SELECT id FROM items WHERE sku = ? COLLATE NOCASE
+			 UNION ALL
+			 SELECT item_id FROM item_aliases WHERE code = ? COLLATE NOCASE
 			 LIMIT 1;`,
 			code, code, code,
 		).Scan(&itemID)

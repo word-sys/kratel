@@ -57,16 +57,15 @@ func (s *Service) ListItems(ctx context.Context, filter ItemFilter) ([]models.It
 	rawQuery := strings.TrimSpace(filter.Query)
 	if rawQuery != "" {
 		ftsExpr := db.BuildFTS5MatchQuery(rawQuery)
-		likePattern := "%" + strings.ToLower(rawQuery) + "%"
 		if s.store.FTSEnabled() && ftsExpr != "" {
-			where = append(where, `(
-				i.id IN (SELECT rowid FROM items_fts WHERE items_fts MATCH ?)
-				OR LOWER(i.sku) LIKE ?
-				OR LOWER(COALESCE(i.barcode, '')) LIKE ?
-				OR EXISTS (SELECT 1 FROM item_aliases ia WHERE ia.item_id = i.id AND LOWER(ia.code) LIKE ?)
+			where = append(where, `i.id IN (
+				SELECT rowid FROM items_fts WHERE items_fts MATCH ?
+				UNION
+				SELECT item_id FROM item_aliases WHERE code = ? COLLATE NOCASE
 			)`)
-			args = append(args, ftsExpr, likePattern, likePattern, likePattern)
+			args = append(args, ftsExpr, rawQuery)
 		} else {
+			likePattern := "%" + strings.ToLower(rawQuery) + "%"
 			where = append(where, `(
 				LOWER(i.sku) LIKE ?
 				OR LOWER(COALESCE(i.barcode, '')) LIKE ?

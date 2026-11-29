@@ -3,12 +3,15 @@
 -- and fast ledger history queries across 50,000+ SKUs and 500,000+ transactions.
 
 CREATE INDEX IF NOT EXISTS idx_items_sku ON items(sku);
+CREATE INDEX IF NOT EXISTS idx_items_sku_nocase ON items(sku COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_items_barcode ON items(barcode) WHERE barcode IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_items_barcode_nocase ON items(barcode COLLATE NOCASE) WHERE barcode IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_items_category_archived ON items(category, archived);
 CREATE INDEX IF NOT EXISTS idx_items_supplier ON items(supplier_id) WHERE supplier_id IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_items_expiry ON items(expiry_date) WHERE expiry_date != '';
 
 CREATE INDEX IF NOT EXISTS idx_item_aliases_code ON item_aliases(code);
+CREATE INDEX IF NOT EXISTS idx_item_aliases_code_nocase ON item_aliases(code COLLATE NOCASE);
 CREATE INDEX IF NOT EXISTS idx_item_aliases_item_id ON item_aliases(item_id);
 
 CREATE INDEX IF NOT EXISTS idx_locations_code ON locations(code);

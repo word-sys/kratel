@@ -121,19 +121,19 @@ func (s *Service) ResolveItemByCode(ctx context.Context, rawCode string) (*model
 	)
 	err := s.store.DB().QueryRowContext(
 		ctx,
-		`SELECT id,
-		        CASE
-		            WHEN barcode IS NOT NULL AND UPPER(barcode) = UPPER(?) THEN 'BARCODE'
-		            ELSE 'SKU'
-		        END AS match_source
+		`SELECT id, 'BARCODE' AS match_source
 		 FROM items
-		 WHERE (barcode IS NOT NULL AND UPPER(barcode) = UPPER(?)) OR UPPER(sku) = UPPER(?)
+		 WHERE barcode = ? COLLATE NOCASE
+		 UNION ALL
+		 SELECT id, 'SKU' AS match_source
+		 FROM items
+		 WHERE sku = ? COLLATE NOCASE
 		 UNION ALL
 		 SELECT item_id, 'ALIAS:' || alias_type AS match_source
 		 FROM item_aliases
-		 WHERE UPPER(code) = UPPER(?)
+		 WHERE code = ? COLLATE NOCASE
 		 LIMIT 1;`,
-		code, code, code, code,
+		code, code, code,
 	).Scan(&itemID, &matchSource)
 	if err == sql.ErrNoRows {
 		return nil, "", apperr.NotFound("item", code)
