@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kratel — Portable Inventory Ledger</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f59e0b'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='monospace' font-weight='800' font-size='18' fill='%230c1015'%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="topbar no-print">
+      <div class="topbar-brand">
+        <div class="brand-mark">K</div>
+        <div>
+          <span class="brand-title" id="topbar-shop-name">Kratel</span>
+          <span class="brand-sub" data-i18n="app.tagline">Offline-First Inventory Ledger</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" class="status-pill-btn" id="topbar-status-btn" title="LAN Multi-Device QR">
+          <span class="status-dot" id="topbar-status-dot"></span>
+          <span id="topbar-status-label" data-i18n="app.offlineBadge">Local Offline DB</span>
+        </button>
+
+        <button type="button" class="status-pill-btn" id="topbar-operator-btn" title="Switch Operator">
+          <span>👤</span>
+          <span id="topbar-operator-label">Admin</span>
+        </button>
+
+        <select id="locale-select" aria-label="Language"></select>
+
+        <button type="button" class="btn btn-sm" id="theme-toggle-btn">☀ Light</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="refresh-btn" title="Refresh">↻</button>
+      </div>
+    </header>
+
+    <!-- Persistent Global Quick-Scan Bar -->
+    <section class="scandock no-print" aria-label="Quick-Scan Bar">
+      <form id="scan-form" class="scandock-form">
+        <div class="scan-modes" role="group" aria-label="Scan Mode">
+          <button type="button" class="mode-pill" data-mode="IN" data-i18n="scan.modeIn" title="Alt+1">Stock In</button>
+          <button type="button" class="mode-pill active" data-mode="OUT" data-i18n="scan.modeOut" title="Alt+2">Stock Out</button>
+          <button type="button" class="mode-pill" data-mode="LOOKUP" data-i18n="scan.modeLookup" title="Alt+3">Lookup</button>
+          <button type="button" class="mode-pill" data-mode="TRANSFER" data-i18n="scan.modeTransfer" title="Alt+4">Transfer</button>
+          <button type="button" class="mode-pill" data-mode="ADJUST" data-i18n="scan.modeAdjust" title="Alt+5">Adjust</button>
+        </div>
+
+        <div class="scan-input-wrap">
+          <input type="text" id="scan-code-input" autocomplete="off"
+                 data-i18n-placeholder="scan.placeholder"
+                 placeholder="Scan barcode, SKU, alias, or LOC:bin (press / to focus)…">
+          <span class="scan-kbd">/</span>
+        </div>
+
+        <input type="text" id="scan-qty-input" class="scan-qty-input" value="1"
+               data-i18n-placeholder="scan.qty" placeholder="Qty" title="Quantity">
+
+        <select id="scan-from-loc" class="scan-loc-select" title="Active Bin / Source Location"></select>
+
+        <div id="scan-to-loc-wrap" class="hidden" style="display:flex;align-items:center;gap:4px;">
+          <span class="text-muted">→</span>
+          <select id="scan-to-loc" class="scan-loc-select" title="Destination Location"></select>
+        </div>
+
+        <input type="text" id="scan-reason-input" class="scan-reason-input"
+               data-i18n-placeholder="scan.reason" placeholder="Reason / Job # (optional)">
+
+        <button type="submit" class="btn btn-primary" id="scan-submit-btn" data-i18n="scan.submit">Scan / Apply</button>
+        <button type="button" class="btn" id="scan-camera-btn" title="Camera Barcode / QR Scanner">📷</button>
+        <button type="button" class="btn btn-ghost" id="scan-audio-btn">🔊 Beep On</button>
+      </form>
+    </section>
+
+    <!-- Primary 8-View Navigation Rail -->
+    <nav class="nav-bar no-print" aria-label="Primary Navigation">
+      <button type="button" class="nav-tab active" data-view="dashboard" data-i18n="nav.dashboard">Dashboard</button>
+      <button type="button" class="nav-tab" data-view="catalog" data-i18n="nav.catalog">Catalog</button>
+      <button type="button" class="nav-tab" data-view="locations" data-i18n="nav.locations">Locations</button>
+      <button type="button" class="nav-tab" data-view="ledger" data-i18n="nav.ledger">Ledger</button>
+      <button type="button" class="nav-tab" data-view="workflows" data-i18n="nav.workflows">Kits &amp; Audits</button>
+      <button type="button" class="nav-tab" data-view="labels" data-i18n="nav.labels">Label Studio</button>
+      <button type="button" class="nav-tab" data-view="csv" data-i18n="nav.csv">CSV Migration</button>
+      <button type="button" class="nav-tab" data-view="system" data-i18n="nav.system">Suppliers &amp; System</button>
+    </nav>
+
+    <!-- Active View Mount Point -->
+    <main id="view-root" class="main-content"></main>
+  </div>
+
+  <!-- Reusable Slide-Over Detail Drawer -->
+  <div id="app-drawer-backdrop" class="drawer-backdrop hidden">
+    <aside class="drawer" role="dialog" aria-modal="true">
+      <div class="drawer-header">
+        <h3 class="panel-title" id="app-drawer-title">Details</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="app-drawer-close">✕</button>
+      </div>
+      <div class="drawer-body" id="app-drawer-body"></div>
+    </aside>
+  </div>
+
+  <!-- Reusable Center Modal Dialog -->
+  <div id="app-modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="panel-title" id="app-modal-title">Modal</h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="app-modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="app-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>
