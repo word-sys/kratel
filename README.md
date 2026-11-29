@@ -39,7 +39,7 @@
 
 ## Verified Engineering Benchmarks (`linux/amd64`, `CGO_ENABLED=0`)
 
-| Benchmark | Target ([MASIDEA.md](./MASIDEA.md)) | Measured |
+| Benchmark | Target | Measured |
 | :--- | :--- | :--- |
 | **Single Binary Size** | `< 20 MB` | **10.10 MiB** (`10,592,256` bytes) |
 | **Cold Start to `/api/v1/health`** | `< 500 ms` | **26.1 ms** |
