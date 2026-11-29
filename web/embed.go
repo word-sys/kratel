@@ -5,10 +5,10 @@ import (
 	"io/fs"
 )
 
-//go:embed locales/*
+//go:embed locales/* static/*
 var embeddedFS embed.FS
 
-// Assets returns the embedded web filesystem containing locales (and static UI assets once added).
+// Assets returns the embedded web filesystem containing locales and static UI assets.
 func Assets() fs.FS {
 	return embeddedFS
 }
