@@ -147,11 +147,11 @@ func (s *Service) undoSingleTx(ctx context.Context, tx *sql.Tx, txID int64, oper
 	delta := num.Millis(deltaMillis)
 
 	var (
-		revType        string
-		revFromLoc     *int64
-		revToLoc       *int64
-		revDelta       num.Millis
-		revBalance     num.Millis
+		revType    string
+		revFromLoc *int64
+		revToLoc   *int64
+		revDelta   num.Millis
+		revBalance num.Millis
 	)
 
 	switch txType {

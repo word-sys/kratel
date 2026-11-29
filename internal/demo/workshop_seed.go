@@ -129,8 +129,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "MCU-ESP32-S3", Barcode: "869000100101", Name: "ESP32-S3-DevKitC-1 N16R8",
 				Description: "Dual-core Wi-Fi + BLE 5 MCU board, 16MB Flash, 8MB PSRAM",
-				Category: "Microcontrollers", Unit: "pcs", MinStock: "6", UnitCost: "7.80",
-				Attributes: map[string]string{"voltage": "3.3V", "flash": "16MB", "interface": "USB-C"},
+				Category:    "Microcontrollers", Unit: "pcs", MinStock: "6", UnitCost: "7.80",
+				Attributes:      map[string]string{"voltage": "3.3V", "flash": "16MB", "interface": "USB-C"},
 				OpeningQuantity: "14", Operator: "Karim",
 			},
 			aliases: []struct {
@@ -147,8 +147,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "MCU-RP2040-PICO", Barcode: "869000100102", Name: "Raspberry Pi Pico H",
 				Description: "RP2040 Dual Cortex-M0+ board with pre-soldered headers",
-				Category: "Microcontrollers", Unit: "pcs", MinStock: "8", UnitCost: "5.20",
-				Attributes: map[string]string{"voltage": "3.3V", "flash": "2MB", "interface": "Micro-USB"},
+				Category:    "Microcontrollers", Unit: "pcs", MinStock: "8", UnitCost: "5.20",
+				Attributes:      map[string]string{"voltage": "3.3V", "flash": "2MB", "interface": "Micro-USB"},
 				OpeningQuantity: "4", Operator: "Karim", // Intentionally low stock
 			},
 		},
@@ -157,8 +157,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "RES-10K-0805", Barcode: "869000100103", Name: "10kΩ 1% SMD Resistor (0805)",
 				Description: "Thick film chip resistor 1/8W ±1% cut tape",
-				Category: "Passives", Unit: "pcs", MinStock: "250", UnitCost: "0.005",
-				Attributes: map[string]string{"package": "0805", "tolerance": "1%", "power": "0.125W"},
+				Category:    "Passives", Unit: "pcs", MinStock: "250", UnitCost: "0.005",
+				Attributes:      map[string]string{"package": "0805", "tolerance": "1%", "power": "0.125W"},
 				OpeningQuantity: "1000", Operator: "Karim",
 			},
 			aliases: []struct {
@@ -174,8 +174,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "CAP-100N-0805", Barcode: "869000100104", Name: "100nF 50V X7R Ceramic Cap (0805)",
 				Description: "Decoupling MLCC capacitor 100nF 50V",
-				Category: "Passives", Unit: "pcs", MinStock: "300", UnitCost: "0.008",
-				Attributes: map[string]string{"package": "0805", "voltage": "50V", "dielectric": "X7R"},
+				Category:    "Passives", Unit: "pcs", MinStock: "300", UnitCost: "0.008",
+				Attributes:      map[string]string{"package": "0805", "voltage": "50V", "dielectric": "X7R"},
 				OpeningQuantity: "850", Operator: "Karim",
 			},
 		},
@@ -184,8 +184,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "REG-AMS1117-33", Barcode: "869000100105", Name: "AMS1117-3.3V LDO Regulator (SOT-223)",
 				Description: "1A fixed 3.3V linear voltage regulator",
-				Category: "Power & Regulators", Unit: "pcs", MinStock: "25", UnitCost: "0.22",
-				Attributes: map[string]string{"package": "SOT-223", "voltage": "3.3V", "current": "1A"},
+				Category:    "Power & Regulators", Unit: "pcs", MinStock: "25", UnitCost: "0.22",
+				Attributes:      map[string]string{"package": "SOT-223", "voltage": "3.3V", "current": "1A"},
 				OpeningQuantity: "18", Operator: "Karim", // Low stock
 			},
 			aliases: []struct {
@@ -201,8 +201,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "CONN-USBC-16P", Barcode: "869000100106", Name: "USB Type-C 16-Pin SMD Receptacle",
 				Description: "Mid-mount USB-C 2.0 repair replacement socket",
-				Category: "Connectors", Unit: "pcs", MinStock: "20", UnitCost: "0.45",
-				Attributes: map[string]string{"pins": "16P", "mounting": "SMD", "rating": "5A"},
+				Category:    "Connectors", Unit: "pcs", MinStock: "20", UnitCost: "0.45",
+				Attributes:      map[string]string{"pins": "16P", "mounting": "SMD", "rating": "5A"},
 				OpeningQuantity: "65", Operator: "Karim",
 			},
 		},
@@ -211,8 +211,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "DISP-OLED-096", Barcode: "869000100107", Name: "0.96\" I2C OLED Display (SSD1306)",
 				Description: "128x64 monochrome white I2C OLED module",
-				Category: "Displays", Unit: "pcs", MinStock: "10", UnitCost: "3.10",
-				Attributes: map[string]string{"voltage": "3.3V-5V", "interface": "I2C", "resolution": "128x64"},
+				Category:    "Displays", Unit: "pcs", MinStock: "10", UnitCost: "3.10",
+				Attributes:      map[string]string{"voltage": "3.3V-5V", "interface": "I2C", "resolution": "128x64"},
 				OpeningQuantity: "5", Operator: "Barın", // Low stock
 			},
 		},
@@ -221,8 +221,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "WIRE-18AWG-RED", Barcode: "869000100108", Name: "Silicone Hookup Wire 18AWG Red",
 				Description: "Ultra-flexible 200C tinned copper silicone wire",
-				Category: "Cables & Wire", Unit: "m", MinStock: "15", UnitCost: "1.35",
-				Attributes: map[string]string{"gauge": "18AWG", "color": "Red", "temp_rating": "200C"},
+				Category:    "Cables & Wire", Unit: "m", MinStock: "15", UnitCost: "1.35",
+				Attributes:      map[string]string{"gauge": "18AWG", "color": "Red", "temp_rating": "200C"},
 				OpeningQuantity: "24.5", Operator: "Karim",
 			},
 		},
@@ -231,8 +231,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "WIRE-18AWG-BLK", Barcode: "869000100109", Name: "Silicone Hookup Wire 18AWG Black",
 				Description: "Ultra-flexible 200C tinned copper silicone wire",
-				Category: "Cables & Wire", Unit: "m", MinStock: "15", UnitCost: "1.35",
-				Attributes: map[string]string{"gauge": "18AWG", "color": "Black", "temp_rating": "200C"},
+				Category:    "Cables & Wire", Unit: "m", MinStock: "15", UnitCost: "1.35",
+				Attributes:      map[string]string{"gauge": "18AWG", "color": "Black", "temp_rating": "200C"},
 				OpeningQuantity: "6.25", Operator: "Karim", // Low stock
 			},
 		},
@@ -241,9 +241,9 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "SOLDER-SAC305", Barcode: "869000100110", Name: "SAC305 Lead-Free Solder Wire 0.8mm",
 				Description: "Sn96.5 Ag3.0 Cu0.5 no-clean rosin core solder",
-				Category: "Soldering", Unit: "kg", MinStock: "0.75", UnitCost: "42.00",
+				Category:    "Soldering", Unit: "kg", MinStock: "0.75", UnitCost: "42.00",
 				LotNumber: "LOT-SAC-2604", ExpiryDate: okExpiry,
-				Attributes: map[string]string{"alloy": "SAC305", "diameter": "0.8mm"},
+				Attributes:      map[string]string{"alloy": "SAC305", "diameter": "0.8mm"},
 				OpeningQuantity: "1.75", Operator: "Barın",
 			},
 		},
@@ -252,9 +252,9 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "PASTE-SN42-BI58", Barcode: "869000100111", Name: "Low-Temp Sn42/Bi58 Solder Paste (50g)",
 				Description: "138C melting point SMD rework paste syringe",
-				Category: "Soldering", Unit: "syringe", MinStock: "2", UnitCost: "14.50",
+				Category:    "Soldering", Unit: "syringe", MinStock: "2", UnitCost: "14.50",
 				LotNumber: "LOT-PST-09", ExpiryDate: soonExpiry,
-				Attributes: map[string]string{"alloy": "Sn42Bi58", "melt_temp": "138C"},
+				Attributes:      map[string]string{"alloy": "Sn42Bi58", "melt_temp": "138C"},
 				OpeningQuantity: "4", Operator: "Barın",
 			},
 		},
@@ -263,9 +263,9 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "CHEM-IPA-999", Barcode: "869000100112", Name: "Isopropyl Alcohol 99.9% PCB Cleaner",
 				Description: "Electronics-grade anhydrous IPA flux remover",
-				Category: "Chemicals", Unit: "L", MinStock: "2", UnitCost: "6.80",
+				Category:    "Chemicals", Unit: "L", MinStock: "2", UnitCost: "6.80",
 				LotNumber: "LOT-IPA-44", ExpiryDate: okExpiry,
-				Attributes: map[string]string{"purity": "99.9%", "flammable": "Yes"},
+				Attributes:      map[string]string{"purity": "99.9%", "flammable": "Yes"},
 				OpeningQuantity: "4.5", Operator: "Karim",
 			},
 		},
@@ -274,8 +274,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "TAPE-KAPTON-20", Barcode: "869000100113", Name: "Polyimide Kapton Tape (20mm x 33m)",
 				Description: "High-temp heat shielding tape for hot-air rework",
-				Category: "Soldering", Unit: "roll", MinStock: "3", UnitCost: "4.90",
-				Attributes: map[string]string{"width": "20mm", "temp_rating": "260C"},
+				Category:    "Soldering", Unit: "roll", MinStock: "3", UnitCost: "4.90",
+				Attributes:      map[string]string{"width": "20mm", "temp_rating": "260C"},
 				OpeningQuantity: "7", Operator: "Barın",
 			},
 		},
@@ -284,9 +284,9 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "THERM-MX4-4G", Barcode: "869000100114", Name: "High-Conductivity Thermal Paste (4g)",
 				Description: "Non-conductive CPU/GPU & heatsink thermal compound",
-				Category: "Chemicals", Unit: "syringe", MinStock: "3", UnitCost: "7.20",
+				Category:    "Chemicals", Unit: "syringe", MinStock: "3", UnitCost: "7.20",
 				LotNumber: "LOT-THM-22", ExpiryDate: expiredDate,
-				Attributes: map[string]string{"conductivity": "8.5 W/mK", "weight": "4g"},
+				Attributes:      map[string]string{"conductivity": "8.5 W/mK", "weight": "4g"},
 				OpeningQuantity: "2", Operator: "Elena", // Both low stock & expired
 			},
 		},
@@ -295,8 +295,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "FAST-M3X8-HEX", Barcode: "869000100115", Name: "M3x8 Stainless A2 Hex Socket Bolt",
 				Description: "DIN 912 M3x8mm stainless steel machine screw",
-				Category: "Fasteners", Unit: "pcs", MinStock: "100", UnitCost: "0.03",
-				Attributes: map[string]string{"thread": "M3", "length": "8mm", "material": "A2-304"},
+				Category:    "Fasteners", Unit: "pcs", MinStock: "100", UnitCost: "0.03",
+				Attributes:      map[string]string{"thread": "M3", "length": "8mm", "material": "A2-304"},
 				OpeningQuantity: "420", Operator: "Karim",
 			},
 			aliases: []struct {
@@ -312,8 +312,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "FAST-M3-NUT", Barcode: "869000100116", Name: "M3 Nylon Lock Nut (DIN 985)",
 				Description: "Stainless A2 M3 vibration-resistant lock nut",
-				Category: "Fasteners", Unit: "pcs", MinStock: "100", UnitCost: "0.025",
-				Attributes: map[string]string{"thread": "M3", "material": "A2-304"},
+				Category:    "Fasteners", Unit: "pcs", MinStock: "100", UnitCost: "0.025",
+				Attributes:      map[string]string{"thread": "M3", "material": "A2-304"},
 				OpeningQuantity: "360", Operator: "Karim",
 			},
 		},
@@ -322,8 +322,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "TOOL-FLUKE-87V", Barcode: "869000100117", Name: "Fluke 87V Industrial Multimeter",
 				Description: "True-RMS digital multimeter with temperature probe",
-				Category: "Test Equipment", Unit: "pcs", MinStock: "1", UnitCost: "390.00",
-				Attributes: map[string]string{"cat_rating": "CAT IV 600V", "calibration": "Annual"},
+				Category:    "Test Equipment", Unit: "pcs", MinStock: "1", UnitCost: "390.00",
+				Attributes:      map[string]string{"cat_rating": "CAT IV 600V", "calibration": "Annual"},
 				OpeningQuantity: "3", Operator: "Barın",
 			},
 		},
@@ -332,8 +332,8 @@ func SeedWorkshopDemo(ctx context.Context, store *db.Store, force bool) (*SeedRe
 			in: models.ItemInput{
 				SKU: "TOOL-SALEAE-8", Barcode: "869000100118", Name: "8-Channel USB Logic Analyzer",
 				Description: "24MHz/100MHz SPI/I2C/UART protocol analyzer + test clips",
-				Category: "Test Equipment", Unit: "pcs", MinStock: "1", UnitCost: "145.00",
-				Attributes: map[string]string{"channels": "8", "interface": "USB-C"},
+				Category:    "Test Equipment", Unit: "pcs", MinStock: "1", UnitCost: "145.00",
+				Attributes:      map[string]string{"channels": "8", "interface": "USB-C"},
 				OpeningQuantity: "2", Operator: "Barın",
 			},
 		},

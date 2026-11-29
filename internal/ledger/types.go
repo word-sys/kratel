@@ -106,10 +106,10 @@ func (s *Service) RecordMovement(ctx context.Context, in MovementInput) (*models
 	}
 
 	var (
-		createdTxID     int64
-		targetItemID    int64
-		wasAboveMin     bool
-		minStockMillis  num.Millis
+		createdTxID    int64
+		targetItemID   int64
+		wasAboveMin    bool
+		minStockMillis num.Millis
 	)
 
 	err := s.store.WithTx(ctx, func(tx *sql.Tx) error {
@@ -396,15 +396,15 @@ func insertTransactionRowTx(ctx context.Context, tx *sql.Tx, row txInsertRow) (i
 
 func (s *Service) getTransactionByIDInternal(ctx context.Context, id int64) (*models.Transaction, error) {
 	var (
-		t            models.Transaction
-		fromLocID    sql.NullInt64
-		toLocID      sql.NullInt64
-		refTxID      sql.NullInt64
-		qtyMillis    int64
-		deltaMillis  int64
-		balMillis    int64
-		costMillis   int64
-		undoneInt    int
+		t           models.Transaction
+		fromLocID   sql.NullInt64
+		toLocID     sql.NullInt64
+		refTxID     sql.NullInt64
+		qtyMillis   int64
+		deltaMillis int64
+		balMillis   int64
+		costMillis  int64
+		undoneInt   int
 	)
 
 	err := s.store.DB().QueryRowContext(

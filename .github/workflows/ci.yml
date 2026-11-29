@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    name: Test, Vet & Locale Parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: true
+
+      - name: Check formatting (gofmt)
+        run: |
+          unformatted=$(gofmt -l .)
+          if [ -n "$unformatted" ]; then
+            echo "Files not formatted with gofmt:"
+            echo "$unformatted"
+            exit 1
+          fi
+
+      - name: Verify i18n locale JSON key parity
+        run: |
+          python3 -c "
+          import json, glob
+          en = set(json.load(open('web/locales/en.json')))
+          for path in sorted(glob.glob('web/locales/*.json')):
+              keys = set(json.load(open(path)))
+              assert keys == en, f'{path} key mismatch: missing={en-keys}, extra={keys-en}'
+              print(f'OK: {path} ({len(keys)} keys)')
+          "
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run unit & integration tests with race detector
+        run: go test -race -short ./internal/... ./cmd/... ./web/...
+
+      - name: Build production binary & verify size
+        run: |
+          CGO_ENABLED=0 go build -ldflags="-s -w" -o kratel ./cmd/kratel
+          ls -lh kratel
+          ./kratel --version

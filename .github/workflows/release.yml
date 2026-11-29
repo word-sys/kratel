@@ -1,0 +1,91 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.0.0)"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Publish Cross-Platform Binaries
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.21"
+          cache: true
+
+      - name: Run test suite before packaging
+        run: go test -short ./internal/... ./cmd/... ./web/...
+
+      - name: Build release archives & SHA256 checksums
+        env:
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          fi
+          VERSION="${TAG#v}"
+          SHORT_SHA="${GITHUB_SHA:0:7}"
+          BUILD_DATE=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          LDFLAGS="-s -w -X github.com/word-sys/kratel/internal/version.Version=${VERSION} -X github.com/word-sys/kratel/internal/version.Commit=${SHORT_SHA} -X github.com/word-sys/kratel/internal/version.BuildDate=${BUILD_DATE}"
+
+          mkdir -p release-assets
+
+          build_tar() {
+            local goos="$1" goarch="$2" goarm="$3" label="$4"
+            local stage="stage_${label}"
+            mkdir -p "$stage"
+            echo "Building ${label}..."
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" GOARM="$goarm" \
+              go build -trimpath -ldflags="$LDFLAGS" -o "${stage}/kratel" ./cmd/kratel
+            cp README.md LICENSE "${stage}/"
+            tar -czf "release-assets/kratel_${VERSION}_${label}.tar.gz" -C "$stage" kratel README.md LICENSE
+            rm -rf "$stage"
+          }
+
+          build_zip() {
+            local goos="$1" goarch="$2" label="$3"
+            local stage="stage_${label}"
+            mkdir -p "$stage"
+            echo "Building ${label}..."
+            CGO_ENABLED=0 GOOS="$goos" GOARCH="$goarch" \
+              go build -trimpath -ldflags="$LDFLAGS" -o "${stage}/kratel.exe" ./cmd/kratel
+            cp README.md LICENSE "${stage}/"
+            (cd "$stage" && zip -q "../release-assets/kratel_${VERSION}_${label}.zip" kratel.exe README.md LICENSE)
+            rm -rf "$stage"
+          }
+
+          build_tar linux   amd64 ""  linux_amd64
+          build_tar linux   arm64 ""  linux_arm64
+          build_tar linux   arm   "7" linux_armv7
+          build_tar darwin  amd64 ""  darwin_amd64
+          build_tar darwin  arm64 ""  darwin_arm64
+          build_zip windows amd64     windows_amd64
+
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+          cat release-assets/SHA256SUMS.txt
+
+      - name: Upload assets to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          generate_release_notes: true
+          files: |
+            release-assets/*.tar.gz
+            release-assets/*.zip
+            release-assets/SHA256SUMS.txt

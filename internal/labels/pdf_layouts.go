@@ -27,21 +27,21 @@ const (
 
 // LayoutSpec describes the exact millimeter geometry of a thermal label or sticker sheet.
 type LayoutSpec struct {
-	ID           LayoutID `json:"id"`
-	Name         string   `json:"name"`
-	Description  string   `json:"description"`
-	PageWidthMM  float64  `json:"page_width_mm"`
-	PageHeightMM float64  `json:"page_height_mm"`
-	Cols         int      `json:"cols"`
-	Rows         int      `json:"rows"`
-	LabelsPerPg  int      `json:"labels_per_page"`
-	MarginLeftMM float64  `json:"margin_left_mm"`
-	MarginTopMM  float64  `json:"margin_top_mm"`
-	LabelWidthMM float64  `json:"label_width_mm"`
-	LabelHeightMM float64 `json:"label_height_mm"`
-	ColGapMM     float64  `json:"col_gap_mm"`
-	RowGapMM     float64  `json:"row_gap_mm"`
-	IsThermal    bool     `json:"is_thermal"`
+	ID            LayoutID `json:"id"`
+	Name          string   `json:"name"`
+	Description   string   `json:"description"`
+	PageWidthMM   float64  `json:"page_width_mm"`
+	PageHeightMM  float64  `json:"page_height_mm"`
+	Cols          int      `json:"cols"`
+	Rows          int      `json:"rows"`
+	LabelsPerPg   int      `json:"labels_per_page"`
+	MarginLeftMM  float64  `json:"margin_left_mm"`
+	MarginTopMM   float64  `json:"margin_top_mm"`
+	LabelWidthMM  float64  `json:"label_width_mm"`
+	LabelHeightMM float64  `json:"label_height_mm"`
+	ColGapMM      float64  `json:"col_gap_mm"`
+	RowGapMM      float64  `json:"row_gap_mm"`
+	IsThermal     bool     `json:"is_thermal"`
 }
 
 var supportedLayouts = []LayoutSpec{

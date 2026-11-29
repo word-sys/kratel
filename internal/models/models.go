@@ -38,40 +38,40 @@ type StockLevel struct {
 
 // Item represents a trackable catalog item with aggregated stock, valuation, aliases, and custom attributes.
 type Item struct {
-	ID                 int64             `json:"id"`
-	SKU                string            `json:"sku"`
-	Barcode            string            `json:"barcode"`
-	Name               string            `json:"name"`
-	Description        string            `json:"description"`
-	Category           string            `json:"category"`
-	Unit               string            `json:"unit"`
-	MinStock           float64           `json:"min_stock"`
-	MinStockMillis     num.Millis        `json:"min_stock_millis"`
-	MinStockText       string            `json:"min_stock_text"`
-	UnitCost           float64           `json:"unit_cost"`
-	UnitCostMillis     num.Millis        `json:"unit_cost_millis"`
-	UnitCostText       string            `json:"unit_cost_text"`
-	SupplierID         *int64            `json:"supplier_id"`
-	SupplierName       string            `json:"supplier_name,omitempty"`
-	DefaultLocationID  *int64            `json:"default_location_id"`
-	DefaultLocationCode string           `json:"default_location_code,omitempty"`
-	LotNumber          string            `json:"lot_number"`
-	ExpiryDate         string            `json:"expiry_date"`
-	ExpiryStatus       string            `json:"expiry_status,omitempty"` // "", "OK", "EXPIRING_SOON", "EXPIRED"
-	AttributesJSON     string            `json:"attributes_json"`
-	Attributes         map[string]string `json:"attributes"`
-	PhotoData          string            `json:"photo_data,omitempty"`
-	Archived           bool              `json:"archived"`
-	TotalStock         float64           `json:"total_stock"`
-	TotalStockMillis   num.Millis        `json:"total_stock_millis"`
-	TotalStockText     string            `json:"total_stock_text"`
-	ValuationMillis    num.Millis        `json:"valuation_millis"`
-	ValuationText      string            `json:"valuation_text"`
-	IsLowStock         bool              `json:"is_low_stock"`
-	Aliases            []ItemAlias       `json:"aliases,omitempty"`
-	StockByLocation    []StockLevel      `json:"stock_by_location,omitempty"`
-	CreatedAt          string            `json:"created_at"`
-	UpdatedAt          string            `json:"updated_at"`
+	ID                  int64             `json:"id"`
+	SKU                 string            `json:"sku"`
+	Barcode             string            `json:"barcode"`
+	Name                string            `json:"name"`
+	Description         string            `json:"description"`
+	Category            string            `json:"category"`
+	Unit                string            `json:"unit"`
+	MinStock            float64           `json:"min_stock"`
+	MinStockMillis      num.Millis        `json:"min_stock_millis"`
+	MinStockText        string            `json:"min_stock_text"`
+	UnitCost            float64           `json:"unit_cost"`
+	UnitCostMillis      num.Millis        `json:"unit_cost_millis"`
+	UnitCostText        string            `json:"unit_cost_text"`
+	SupplierID          *int64            `json:"supplier_id"`
+	SupplierName        string            `json:"supplier_name,omitempty"`
+	DefaultLocationID   *int64            `json:"default_location_id"`
+	DefaultLocationCode string            `json:"default_location_code,omitempty"`
+	LotNumber           string            `json:"lot_number"`
+	ExpiryDate          string            `json:"expiry_date"`
+	ExpiryStatus        string            `json:"expiry_status,omitempty"` // "", "OK", "EXPIRING_SOON", "EXPIRED"
+	AttributesJSON      string            `json:"attributes_json"`
+	Attributes          map[string]string `json:"attributes"`
+	PhotoData           string            `json:"photo_data,omitempty"`
+	Archived            bool              `json:"archived"`
+	TotalStock          float64           `json:"total_stock"`
+	TotalStockMillis    num.Millis        `json:"total_stock_millis"`
+	TotalStockText      string            `json:"total_stock_text"`
+	ValuationMillis     num.Millis        `json:"valuation_millis"`
+	ValuationText       string            `json:"valuation_text"`
+	IsLowStock          bool              `json:"is_low_stock"`
+	Aliases             []ItemAlias       `json:"aliases,omitempty"`
+	StockByLocation     []StockLevel      `json:"stock_by_location,omitempty"`
+	CreatedAt           string            `json:"created_at"`
+	UpdatedAt           string            `json:"updated_at"`
 }
 
 // ItemInput carries validated fields for creating or updating a catalog Item.
@@ -165,15 +165,15 @@ type ReorderItem struct {
 
 // SupplierReorderGroup groups low-stock reorder items by supplier for purchase checklists.
 type SupplierReorderGroup struct {
-	SupplierID         int64         `json:"supplier_id"`
-	SupplierName       string        `json:"supplier_name"`
-	SupplierContact    string        `json:"supplier_contact"`
-	SupplierEmail      string        `json:"supplier_email"`
-	SupplierPhone      string        `json:"supplier_phone"`
-	TotalItems         int           `json:"total_items"`
-	EstimatedCostMillis num.Millis   `json:"estimated_cost_millis"`
-	EstimatedCostText  string        `json:"estimated_cost_text"`
-	Items              []ReorderItem `json:"items"`
+	SupplierID          int64         `json:"supplier_id"`
+	SupplierName        string        `json:"supplier_name"`
+	SupplierContact     string        `json:"supplier_contact"`
+	SupplierEmail       string        `json:"supplier_email"`
+	SupplierPhone       string        `json:"supplier_phone"`
+	TotalItems          int           `json:"total_items"`
+	EstimatedCostMillis num.Millis    `json:"estimated_cost_millis"`
+	EstimatedCostText   string        `json:"estimated_cost_text"`
+	Items               []ReorderItem `json:"items"`
 }
 
 // Transaction represents an immutable stock movement record in the ledger.
@@ -212,54 +212,54 @@ type Transaction struct {
 
 // Kit represents a Bill of Materials (BOM) or repair parts bundle.
 type Kit struct {
-	ID          int64          `json:"id"`
-	Code        string         `json:"code"`
-	Barcode     string         `json:"barcode"`
-	Name        string         `json:"name"`
-	Description string         `json:"description"`
-	Category    string         `json:"category"`
-	MaxBuildable int64         `json:"max_buildable"`
-	TotalCostMillis num.Millis `json:"total_cost_millis"`
-	TotalCostText string       `json:"total_cost_text"`
-	Components  []KitComponent `json:"components"`
-	CreatedAt   string         `json:"created_at"`
-	UpdatedAt   string         `json:"updated_at"`
+	ID              int64          `json:"id"`
+	Code            string         `json:"code"`
+	Barcode         string         `json:"barcode"`
+	Name            string         `json:"name"`
+	Description     string         `json:"description"`
+	Category        string         `json:"category"`
+	MaxBuildable    int64          `json:"max_buildable"`
+	TotalCostMillis num.Millis     `json:"total_cost_millis"`
+	TotalCostText   string         `json:"total_cost_text"`
+	Components      []KitComponent `json:"components"`
+	CreatedAt       string         `json:"created_at"`
+	UpdatedAt       string         `json:"updated_at"`
 }
 
 // KitComponent represents a single required item and quantity inside a Kit.
 type KitComponent struct {
-	ID               int64      `json:"id"`
-	KitID            int64      `json:"kit_id"`
-	ItemID           int64      `json:"item_id"`
-	ItemSKU          string     `json:"item_sku"`
-	ItemName         string     `json:"item_name"`
-	ItemUnit         string     `json:"item_unit"`
-	Quantity         float64    `json:"quantity"`
-	QuantityMillis   num.Millis `json:"quantity_millis"`
-	QuantityText     string     `json:"quantity_text"`
-	AvailableMillis  num.Millis `json:"available_millis"`
-	AvailableText    string     `json:"available_text"`
-	Sufficient       bool       `json:"sufficient"`
-	Notes            string     `json:"notes"`
+	ID              int64      `json:"id"`
+	KitID           int64      `json:"kit_id"`
+	ItemID          int64      `json:"item_id"`
+	ItemSKU         string     `json:"item_sku"`
+	ItemName        string     `json:"item_name"`
+	ItemUnit        string     `json:"item_unit"`
+	Quantity        float64    `json:"quantity"`
+	QuantityMillis  num.Millis `json:"quantity_millis"`
+	QuantityText    string     `json:"quantity_text"`
+	AvailableMillis num.Millis `json:"available_millis"`
+	AvailableText   string     `json:"available_text"`
+	Sufficient      bool       `json:"sufficient"`
+	Notes           string     `json:"notes"`
 }
 
 // AuditSession represents a physical stocktake / cycle-count session.
 type AuditSession struct {
-	ID           int64       `json:"id"`
-	Code         string      `json:"code"`
-	Name         string      `json:"name"`
-	LocationID   *int64      `json:"location_id"`
-	LocationCode string      `json:"location_code,omitempty"`
-	Status       string      `json:"status"` // "OPEN", "COMMITTED", "CANCELLED"
-	Operator     string      `json:"operator"`
-	Notes        string      `json:"notes"`
-	BatchID      string      `json:"batch_id,omitempty"`
-	TotalLines   int         `json:"total_lines"`
-	CountedLines int         `json:"counted_lines"`
-	VarianceLines int        `json:"variance_lines"`
-	Lines        []AuditLine `json:"lines,omitempty"`
-	CreatedAt    string      `json:"created_at"`
-	CommittedAt  string      `json:"committed_at,omitempty"`
+	ID            int64       `json:"id"`
+	Code          string      `json:"code"`
+	Name          string      `json:"name"`
+	LocationID    *int64      `json:"location_id"`
+	LocationCode  string      `json:"location_code,omitempty"`
+	Status        string      `json:"status"` // "OPEN", "COMMITTED", "CANCELLED"
+	Operator      string      `json:"operator"`
+	Notes         string      `json:"notes"`
+	BatchID       string      `json:"batch_id,omitempty"`
+	TotalLines    int         `json:"total_lines"`
+	CountedLines  int         `json:"counted_lines"`
+	VarianceLines int         `json:"variance_lines"`
+	Lines         []AuditLine `json:"lines,omitempty"`
+	CreatedAt     string      `json:"created_at"`
+	CommittedAt   string      `json:"committed_at,omitempty"`
 }
 
 // AuditLine represents the expected vs. counted balance for an item at a location during an AuditSession.

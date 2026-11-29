@@ -11,18 +11,18 @@ import (
 
 // NetworkInfo describes Kratel's active HTTP/HTTPS bind address, LAN URLs, and Join QR codes.
 type NetworkInfo struct {
-	BindAddr    string   `json:"bind_addr"`
-	Port        int      `json:"port"`
-	Scheme      string   `json:"scheme"`
-	LANMode     bool     `json:"lan_mode"`
-	TLSEnabled  bool     `json:"tls_enabled"`
-	TLSFingerprint string `json:"tls_fingerprint,omitempty"`
-	LocalURL    string   `json:"local_url"`
-	JoinURL     string   `json:"join_url"`
-	LANIPs      []string `json:"lan_ips"`
-	LANURLs     []string `json:"lan_urls"`
-	JoinQRSVG   string   `json:"join_qr_svg"`
-	JoinQRASCII string   `json:"-"`
+	BindAddr       string   `json:"bind_addr"`
+	Port           int      `json:"port"`
+	Scheme         string   `json:"scheme"`
+	LANMode        bool     `json:"lan_mode"`
+	TLSEnabled     bool     `json:"tls_enabled"`
+	TLSFingerprint string   `json:"tls_fingerprint,omitempty"`
+	LocalURL       string   `json:"local_url"`
+	JoinURL        string   `json:"join_url"`
+	LANIPs         []string `json:"lan_ips"`
+	LANURLs        []string `json:"lan_urls"`
+	JoinQRSVG      string   `json:"join_qr_svg"`
+	JoinQRASCII    string   `json:"-"`
 }
 
 // DiscoverLANIPv4s inspects active network interfaces and returns non-loopback IPv4 addresses,

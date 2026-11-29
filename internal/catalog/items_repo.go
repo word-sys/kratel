@@ -473,12 +473,12 @@ type rowScanner interface {
 
 func scanItemRow(r rowScanner) (*models.Item, error) {
 	var (
-		item          models.Item
-		minStockInt   int64
-		unitCostInt   int64
-		supplierID    sql.NullInt64
-		defaultLocID  sql.NullInt64
-		archivedInt   int
+		item         models.Item
+		minStockInt  int64
+		unitCostInt  int64
+		supplierID   sql.NullInt64
+		defaultLocID sql.NullInt64
+		archivedInt  int
 	)
 
 	err := r.Scan(
