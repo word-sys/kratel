@@ -94,9 +94,26 @@ try {
   await page.locator('.nav-tab[data-view="dashboard"]').click();
   await page.locator('.kpi-grid').waitFor();
   assert.equal(await page.locator('.setup-guide').count(), 0);
+
+  await page.locator('.nav-tab[data-view="locations"]').click();
+  await page.locator('.location-label-preview svg').waitFor();
+  const [labelBounds, summaryBounds, svgBounds] = await Promise.all([
+    page.locator('.location-label-preview').boundingBox(),
+    page.locator('.location-summary').boundingBox(),
+    page.locator('.location-label-preview svg').boundingBox(),
+  ]);
+  assert.ok(labelBounds && summaryBounds && svgBounds);
+  assert.ok(
+    svgBounds.x + svgBounds.width <= labelBounds.x + labelBounds.width + 1,
+    'location QR label should fit its preview'
+  );
+  assert.ok(
+    summaryBounds.x >= labelBounds.x + labelBounds.width,
+    'location summary should not overlap the QR label'
+  );
   assert.deepEqual(pageErrors, []);
 
-  console.log('Browser smoke test passed: onboarding, CSV import, and stock-in scan.');
+  console.log('Browser smoke test passed: onboarding, CSV import, stock-in scan, and location label layout.');
 } finally {
   if (browser) await browser.close();
   if (server.exitCode === null) {

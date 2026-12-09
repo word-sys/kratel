@@ -431,6 +431,33 @@ label.field-label {
   border-color: var(--accent);
 }
 
+.location-overview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+}
+
+.location-label-preview {
+  flex: 0 1 130px;
+  min-width: 0;
+  padding: 6px;
+  background: #ffffff;
+}
+
+.location-label-preview svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.location-summary {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* First-run setup checklist */
 .setup-guide {
   margin-block-end: var(--space-5);

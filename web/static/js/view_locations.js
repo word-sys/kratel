@@ -67,9 +67,9 @@ export async function renderLocations(container, ctx) {
           </div>
         </div>
         <div class="panel-body">
-          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
-            <div style="background:#fff;padding:6px;border-radius:2px;max-width:130px;">${svgRes.svg}</div>
-            <div style="flex:1;min-width:180px;">
+          <div class="location-overview">
+            <div class="location-label-preview">${svgRes.svg}</div>
+            <div class="location-summary">
               <div class="text-small text-muted">${escHtml(i18n.t('loc.notes'))}</div>
               <div>${escHtml(loc.notes || '—')}</div>
               <div class="mono text-small" style="margin-top:8px;">
