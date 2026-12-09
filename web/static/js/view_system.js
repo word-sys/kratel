@@ -529,13 +529,13 @@ async function renderWebhooksTab(body, ctx) {
       <div class="panel">
         <div class="panel-header"><h3 class="panel-title">${escHtml(i18n.t('sys.lanTitle'))}</h3></div>
         <div class="panel-body">
-          <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-            <div style="background:#fff;padding:8px;border-radius:2px;max-width:170px;">${net.join_qr_svg || ''}</div>
-            <div style="flex:1;min-width:200px;">
+          <div class="lan-join-layout">
+            <div class="lan-join-qr">${net.join_qr_svg || ''}</div>
+            <div class="lan-join-details">
               <div>Status: <span class="badge ${net.lan_mode ? 'badge-TRANSFER' : 'badge-ok'}">${net.lan_mode ? 'LAN Server Active' : 'Localhost Only'}</span></div>
               <div class="mono text-small" style="margin-top:8px;">Join URL: <strong>${escHtml(net.join_url || '')}</strong></div>
               <div class="text-small text-muted" style="margin-top:6px;">
-                Start with <code class="mono">kratel --serve --tls-auto</code> to open on LAN with HTTPS camera scanning for phones & tablets.
+                Start with <code class="mono">kratel --lan --tls-auto</code> to open on LAN with HTTPS camera scanning for phones & tablets.
               </div>
               ${net.tls_fingerprint ? `<div class="mono text-small text-muted" style="margin-top:6px;word-break:break-all;">TLS SHA256: ${escHtml(net.tls_fingerprint)}</div>` : ''}
             </div>
@@ -651,7 +651,7 @@ export async function openLANJoinModal(ctx) {
       <p class="text-small text-muted" style="margin:0;">
         ${net.lan_mode
           ? 'Scan this QR code from any smartphone or tablet on the same Wi-Fi to scan barcodes directly.'
-          : 'Currently bound to localhost (127.0.0.1). Launch Kratel with --serve --tls-auto to share over LAN Wi-Fi.'}
+          : 'Currently bound to localhost (127.0.0.1). Launch Kratel with --lan --tls-auto to share over LAN Wi-Fi.'}
       </p>
       ${(net.lan_urls && net.lan_urls.length > 0) ? `<div class="mono text-small text-muted" style="margin-top:8px;">LAN IPs: ${escHtml(net.lan_urls.join(' · '))}</div>` : ''}
     </div>

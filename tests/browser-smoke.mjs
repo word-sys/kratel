@@ -111,9 +111,36 @@ try {
     summaryBounds.x >= labelBounds.x + labelBounds.width,
     'location summary should not overlap the QR label'
   );
+
+  await page.locator('.nav-tab[data-view="system"]').click();
+  await page.locator('[data-sys-tab="webhooks"]').click();
+  const lanQR = page.locator('.lan-join-qr');
+  await lanQR.waitFor();
+  await page.locator('#theme-toggle-btn').click();
+  assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+  const [qrFrameBounds, qrBounds, detailsBounds] = await Promise.all([
+    lanQR.boundingBox(),
+    lanQR.locator('svg').boundingBox(),
+    page.locator('.lan-join-details').boundingBox(),
+  ]);
+  assert.ok(qrFrameBounds && qrBounds && detailsBounds);
+  assert.ok(
+    qrBounds.x >= qrFrameBounds.x + 7 &&
+      qrBounds.x + qrBounds.width <= qrFrameBounds.x + qrFrameBounds.width - 7,
+    'LAN QR should fit inside its white scan surface in dark mode'
+  );
+  assert.ok(
+    qrFrameBounds.x + qrFrameBounds.width <= detailsBounds.x + 1 ||
+      detailsBounds.x + detailsBounds.width <= qrFrameBounds.x + 1 ||
+      qrFrameBounds.y + qrFrameBounds.height <= detailsBounds.y + 1 ||
+      detailsBounds.y + detailsBounds.height <= qrFrameBounds.y + 1,
+    'LAN QR and connection details should not overlap'
+  );
+  assert.match(await page.locator('#sys-tab-body').innerText(), /kratel --lan --tls-auto/);
+
   assert.deepEqual(pageErrors, []);
 
-  console.log('Browser smoke test passed: onboarding, CSV import, stock-in scan, and location label layout.');
+  console.log('Browser smoke test passed: onboarding, CSV import, stock-in scan, and QR layouts.');
 } finally {
   if (browser) await browser.close();
   if (server.exitCode === null) {
