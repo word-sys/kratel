@@ -1,3 +1,5 @@
+Languages: **English** | [Türkçe](README.tr.md) | [Español](README.es.md) | [Deutsch](README.de.md) | [简体中文](README.zh.md) | [Français](README.fr.md) | [Italiano](README.it.md)
+
 # Kratel (`kratel`)
 
 > **A zero-setup, offline-first, single-binary inventory ledger that runs natively on any operating system—bridging the gap between fragile spreadsheets and bloated ERP stacks.**

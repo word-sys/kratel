@@ -26,6 +26,7 @@ Kratel externalizes all UI strings into flat JSON dictionaries under `web/locale
 3. **Register the locale in UI & settings:**
    * Add `{ code: '<code>', label: '<Native Name>', intl: '<BCP-47>' }` to `SUPPORTED_LOCALES` in `web/static/js/i18n.js`.
    * Add `"<code>": true` to `supportedLocales` in `internal/settings/settings.go`.
+   * Add a full `README.<code>.md` translation matching the English README's sections and include it in the language links at the top of each README.
 
 4. **Verify JSON syntax and 100% key parity:**
    ```bash
