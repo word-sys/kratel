@@ -50,7 +50,7 @@ export class QuickScanController {
 
   syncAudioButton() {
     if (!this.audioBtn) return;
-    this.audioBtn.textContent = audio.enabled ? `🔊 ${i18n.t('scan.audioOn')}` : `🔇 ${i18n.t('scan.audioOff')}`;
+    this.audioBtn.textContent = audio.enabled ? i18n.t('scan.audioOn') : i18n.t('scan.audioOff');
   }
 
   setMode(mode) {
@@ -243,7 +243,7 @@ export class QuickScanController {
   showUnknownBarcodeModal(scannedCode, suggestedSKU) {
     const html = `
       <p>${escHtml(i18n.t('scan.unknownPrompt'))}</p>
-      <div style="padding:12px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border-subtle);margin-block:12px;">
+      <div style="padding:12px;border-radius:2px;background:var(--bg-elevated);border:1px solid var(--border-subtle);margin-block:12px;">
         <div class="text-small text-muted">Scanned Barcode</div>
         <div class="mono" style="font-size:18px;font-weight:700;">${escHtml(scannedCode)}</div>
       </div>

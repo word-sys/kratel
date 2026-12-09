@@ -148,7 +148,7 @@ async function openNewKitModal(ctx) {
     <div class="kit-comp-row" style="display:flex;gap:6px;align-items:center;">
       <select class="kc-item" style="flex:1;">${itemOptions}</select>
       <input type="text" class="kc-qty mono" value="1" style="width:80px;" placeholder="Qty">
-      <button type="button" class="btn btn-sm btn-ghost kc-rm">✕</button>
+      <button type="button" class="btn btn-sm btn-ghost kc-rm">Remove</button>
     </div>
   `;
 

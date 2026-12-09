@@ -55,8 +55,8 @@ async function renderSuppliersTab(body, ctx) {
     <div class="toolbar no-print" style="justify-content:space-between;">
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn btn-primary" id="sys-new-sup-btn">${escHtml(i18n.t('sys.newSupplier'))}</button>
-        <button type="button" class="btn" id="sys-print-reorder-btn">🖨 ${escHtml(i18n.t('sys.printChecklist'))}</button>
-        <button type="button" class="btn" id="sys-csv-reorder-btn">⬇ ${escHtml(i18n.t('dash.exportReorder'))}</button>
+        <button type="button" class="btn" id="sys-print-reorder-btn">${escHtml(i18n.t('sys.printChecklist'))}</button>
+        <button type="button" class="btn" id="sys-csv-reorder-btn">${escHtml(i18n.t('dash.exportReorder'))}</button>
       </div>
     </div>
 
@@ -84,7 +84,7 @@ async function renderSuppliersTab(body, ctx) {
                 <td class="num">${s.item_count}</td>
                 <td style="text-align:end;">
                   <button type="button" class="btn btn-sm" data-edit-sup="${s.id}">${escHtml(i18n.t('cat.edit'))}</button>
-                  <button type="button" class="btn btn-sm btn-ghost" data-del-sup="${s.id}">✕</button>
+                  <button type="button" class="btn btn-sm btn-ghost" data-del-sup="${s.id}">Delete</button>
                 </td>
               </tr>
             `).join('') || `<tr><td colspan="6" class="text-muted">${escHtml(i18n.t('common.noData'))}</td></tr>`}
@@ -97,7 +97,7 @@ async function renderSuppliersTab(body, ctx) {
       <div class="panel-header"><h3 class="panel-title">Supplier Reorder Checklists (${groups.length} groups)</h3></div>
       <div class="panel-body">
         ${groups.map((g) => `
-          <div style="margin-bottom:18px;border:1px solid var(--border-subtle);border-radius:8px;overflow:hidden;">
+          <div style="margin-bottom:18px;border:1px solid var(--border-subtle);border-radius:2px;overflow:hidden;">
             <div style="padding:10px 14px;background:var(--bg-elevated);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
               <div>
                 <strong>${escHtml(g.supplier_name)}</strong>
@@ -229,9 +229,9 @@ async function renderBackupsTab(body, ctx) {
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
             <button type="button" class="btn btn-primary" id="bk-create-btn">${escHtml(i18n.t('sys.createBackup'))}</button>
-            <button type="button" class="btn" id="bk-download-btn">⬇ ${escHtml(i18n.t('sys.downloadDb'))}</button>
+            <button type="button" class="btn" id="bk-download-btn">${escHtml(i18n.t('sys.downloadDb'))}</button>
             <label class="btn" style="cursor:pointer;">
-              ⬆ ${escHtml(i18n.t('sys.restoreDb'))}
+              ${escHtml(i18n.t('sys.restoreDb'))}
               <input type="file" id="bk-restore-file" accept=".db,.sqlite,.sqlite3" class="hidden">
             </label>
           </div>
@@ -254,7 +254,7 @@ async function renderBackupsTab(body, ctx) {
                     <td class="num">${Math.max(1, Math.round(b.size_bytes / 1024))} KB</td>
                     <td style="text-align:end;">
                       <button type="button" class="btn btn-sm" data-restore-local="${escHtml(b.filename)}">Restore</button>
-                      <button type="button" class="btn btn-sm btn-ghost" data-del-local="${escHtml(b.filename)}">✕</button>
+                      <button type="button" class="btn btn-sm btn-ghost" data-del-local="${escHtml(b.filename)}">Delete</button>
                     </td>
                   </tr>
                 `).join('') || `<tr><td colspan="3" class="text-muted">${escHtml(i18n.t('common.noData'))}</td></tr>`}
@@ -331,7 +331,7 @@ async function renderBackupsTab(body, ctx) {
     const rep = await api.reconcileLedger(repair);
     audio.playSuccess();
     body.querySelector('#bk-reconcile-out').innerHTML = `
-      <div style="padding:10px;border-radius:8px;background:var(--bg-elevated);border:1px solid ${rep.balanced ? 'var(--color-in)' : 'var(--color-warn)'};">
+      <div style="padding:10px;border-radius:2px;background:var(--bg-elevated);border:1px solid ${rep.balanced ? 'var(--color-in)' : 'var(--color-warn)'};">
         <div>Status: <span class="badge ${rep.balanced ? 'badge-ok' : 'badge-warn'}">${rep.balanced ? '100% BALANCED' : `${rep.mismatch_count} MISMATCHES`}</span></div>
         <div class="mono" style="margin-top:6px;">Replayed ${rep.transactions_replayed} transactions across ${rep.stock_lines_checked} stock lines in ${rep.duration_ms.toFixed(2)} ms.</div>
       </div>
@@ -452,7 +452,7 @@ async function renderOperatorsTab(body, ctx) {
                   <td>${op.has_pin ? '<span class="badge badge-muted">PIN Protected</span>' : '<span class="text-muted text-small">None</span>'}</td>
                   <td style="text-align:end;">
                     <button type="button" class="btn btn-sm" data-use-op="${op.id}" data-op-name="${escHtml(op.name)}" data-has-pin="${op.has_pin}">Use</button>
-                    <button type="button" class="btn btn-sm btn-ghost" data-del-op="${op.id}">✕</button>
+                    <button type="button" class="btn btn-sm btn-ghost" data-del-op="${op.id}">Delete</button>
                   </td>
                 </tr>
               `).join('')}
@@ -530,7 +530,7 @@ async function renderWebhooksTab(body, ctx) {
         <div class="panel-header"><h3 class="panel-title">${escHtml(i18n.t('sys.lanTitle'))}</h3></div>
         <div class="panel-body">
           <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-            <div style="background:#fff;padding:8px;border-radius:8px;max-width:170px;">${net.join_qr_svg || ''}</div>
+            <div style="background:#fff;padding:8px;border-radius:2px;max-width:170px;">${net.join_qr_svg || ''}</div>
             <div style="flex:1;min-width:200px;">
               <div>Status: <span class="badge ${net.lan_mode ? 'badge-TRANSFER' : 'badge-ok'}">${net.lan_mode ? 'LAN Server Active' : 'Localhost Only'}</span></div>
               <div class="mono text-small" style="margin-top:8px;">Join URL: <strong>${escHtml(net.join_url || '')}</strong></div>
@@ -591,7 +591,7 @@ async function renderWebhooksTab(body, ctx) {
                 <td>${h.last_status > 0 ? `<span class="badge ${h.last_status < 300 ? 'badge-ok' : 'badge-out'}">HTTP ${h.last_status}</span>` : `<span class="text-muted text-small">${escHtml(h.last_error || 'Never sent')}</span>`}</td>
                 <td style="text-align:end;">
                   <button type="button" class="btn btn-sm" data-test-wh="${h.id}">${escHtml(i18n.t('sys.testWebhook'))}</button>
-                  <button type="button" class="btn btn-sm btn-ghost" data-del-wh="${h.id}">✕</button>
+                  <button type="button" class="btn btn-sm btn-ghost" data-del-wh="${h.id}">Delete</button>
                 </td>
               </tr>
             `).join('') || `<tr><td colspan="5" class="text-muted">${escHtml(i18n.t('common.noData'))}</td></tr>`}
@@ -644,7 +644,7 @@ export async function openLANJoinModal(ctx) {
   const net = sysInfo.network || {};
   const html = `
     <div style="text-align:center;">
-      <div style="display:inline-block;background:#fff;padding:12px;border-radius:10px;margin-bottom:12px;">
+      <div style="display:inline-block;background:#fff;padding:12px;border-radius:2px;margin-bottom:12px;">
         ${net.join_qr_svg || ''}
       </div>
       <div class="mono" style="font-size:15px;font-weight:700;margin-bottom:6px;">${escHtml(net.join_url || '')}</div>
@@ -667,7 +667,7 @@ export async function openOperatorSwitchModal(ctx) {
       ${ops.map((op) => `
         <button type="button" class="btn" style="justify-content:space-between;" data-pick-op="${op.id}" data-op-name="${escHtml(op.name)}" data-has-pin="${op.has_pin}">
           <span><strong>${escHtml(op.name)}</strong> <span class="text-small text-muted">(${escHtml(op.role)})</span></span>
-          <span>${op.name === api.operator ? '✓ Active' : (op.has_pin ? '🔒 PIN' : 'Switch →')}</span>
+          <span>${op.name === api.operator ? 'Active' : (op.has_pin ? 'PIN required' : 'Switch')}</span>
         </button>
       `).join('')}
     </div>

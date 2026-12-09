@@ -15,7 +15,7 @@ export function openCameraScanner(onDecoded) {
     <div class="modal" role="dialog" aria-modal="true">
       <div class="modal-header">
         <h3 class="panel-title">Optical Barcode & QR Scanner</h3>
-        <button type="button" class="btn btn-sm btn-ghost" id="cam-close-btn">✕</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="cam-close-btn">Close</button>
       </div>
       <div class="modal-body">
         <div id="cam-video-area" class="camera-preview-wrap ${!secureCtx ? 'hidden' : ''}">
@@ -31,7 +31,7 @@ export function openCameraScanner(onDecoded) {
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-block:10px;">
           <label class="btn btn-primary" style="cursor:pointer;">
-            📷 Capture Photo / Image
+            Capture Photo / Image
             <input type="file" id="cam-file-input" accept="image/*" capture="environment" class="hidden">
           </label>
           <input type="text" id="cam-manual-input" class="mono" placeholder="Or type barcode manually…" style="flex:1;min-width:160px;">

@@ -25,8 +25,7 @@
 .panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -54,9 +53,8 @@
 .kpi-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   padding: var(--space-4);
-  box-shadow: var(--shadow-sm);
 }
 
 .kpi-label {
@@ -94,12 +92,11 @@ textarea {
   background: var(--bg-input);
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding-block: 7px;
   padding-inline: 10px;
   font-family: inherit;
   font-size: 13px;
-  transition: border-color 0.12s ease, box-shadow 0.12s ease;
 }
 
 input:focus,
@@ -107,7 +104,7 @@ select:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent-soft);
+  box-shadow: none;
 }
 
 label.field-label {
@@ -146,7 +143,7 @@ label.field-label {
   border: 1px solid var(--border-strong);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding-block: 7px;
   padding-inline: 12px;
   font-family: inherit;
@@ -154,7 +151,6 @@ label.field-label {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
 }
 
 .btn:hover:not(:disabled) {
@@ -211,8 +207,9 @@ label.field-label {
   border: 1px solid transparent;
   background: transparent;
   color: var(--text-secondary);
-  border-radius: var(--radius-md);
-  padding-block: 6px;
+  border-radius: 0;
+  border-inline-end-color: var(--border-subtle);
+  padding-block: 7px;
   padding-inline: 12px;
   font-size: 13px;
   font-weight: 600;
@@ -226,8 +223,9 @@ label.field-label {
 }
 
 .nav-tab.active {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+  border-block-end-color: var(--bg-surface);
   color: var(--accent);
 }
 
@@ -235,7 +233,7 @@ label.field-label {
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   padding-block: 5px;
   padding-inline: 9px;
   font-size: 12px;
@@ -275,7 +273,7 @@ label.field-label {
   gap: 4px;
   padding-block: 2px;
   padding-inline: 7px;
-  border-radius: 999px;
+  border-radius: 0;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -321,7 +319,7 @@ label.field-label {
   border: 1px solid var(--border-subtle);
   background: var(--bg-elevated);
   color: var(--text-primary);
-  border-radius: 999px;
+  border-radius: 0;
   padding-block: 4px;
   padding-inline: 10px;
   font-size: 12px;
@@ -335,7 +333,7 @@ label.field-label {
 .status-dot {
   inline-size: 8px;
   block-size: 8px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--color-in);
 }
 
@@ -362,7 +360,7 @@ label.field-label {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
   background: var(--bg-elevated);
   border-block-end: 1px solid var(--border-subtle);
@@ -381,6 +379,14 @@ label.field-label {
 }
 
 .data-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--bg-elevated);
+}
+
+.data-table tbody tr:nth-child(even):hover {
   background: var(--bg-hover);
 }
 
@@ -410,7 +416,7 @@ label.field-label {
   gap: var(--space-3);
   padding-block: 8px;
   padding-inline: 12px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid transparent;
   margin-block-end: 4px;
   cursor: pointer;
@@ -427,9 +433,10 @@ label.field-label {
 
 /* Empty Onboarding Banner */
 .hero-banner {
-  background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
-  border: 1px solid var(--accent);
-  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0;
   padding: var(--space-6);
   margin-block-end: var(--space-5);
   display: flex;
@@ -458,7 +465,6 @@ label.field-label {
   block-size: 100%;
   background: var(--bg-surface);
   border-inline-start: 1px solid var(--border-strong);
-  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
 }
@@ -475,8 +481,7 @@ label.field-label {
   max-block-size: 90vh;
   background: var(--bg-surface);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  border-radius: 0;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -523,7 +528,7 @@ label.field-label {
   background: #ffffff;
   color: #0f172a;
   border: 1px dashed #94a3b8;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: var(--space-3);
   text-align: center;
 }
@@ -539,7 +544,7 @@ label.field-label {
   position: relative;
   inline-size: 100%;
   background: #000000;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
@@ -556,7 +561,6 @@ label.field-label {
   top: 28%;
   bottom: 28%;
   border: 2px solid var(--accent);
-  border-radius: var(--radius-md);
   box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.42);
   pointer-events: none;
 }
@@ -582,10 +586,9 @@ label.field-label {
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-inline-start: 4px solid var(--accent);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding-block: 10px;
   padding-inline: 14px;
-  box-shadow: var(--shadow-lg);
 }
 
 .toast.toast-success {
@@ -607,7 +610,7 @@ label.field-label {
   gap: 4px;
   padding-block: 2px;
   padding-inline: 6px;
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   font-family: var(--font-mono);

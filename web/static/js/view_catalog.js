@@ -403,7 +403,7 @@ export async function openItemDrawer(ctx, itemId) {
 
   const bodyHtml = `
     <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;">
-      ${it.photo_data ? `<img src="${escHtml(it.photo_data)}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:8px;border:1px solid var(--border-subtle);">` : ''}
+      ${it.photo_data ? `<img src="${escHtml(it.photo_data)}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:2px;border:1px solid var(--border-subtle);">` : ''}
       <div style="flex:1;">
         <div class="mono text-small text-muted">${escHtml(it.sku)} ${it.barcode ? '· ' + escHtml(it.barcode) : ''}</div>
         <h2 style="margin:2px 0 4px 0;font-size:18px;">${escHtml(it.name)}</h2>
@@ -443,7 +443,7 @@ export async function openItemDrawer(ctx, itemId) {
           <select name="tx_type" id="drw-tx-type" style="width:100%;">
             <option value="IN">IN (+)</option>
             <option value="OUT">OUT (-)</option>
-            <option value="TRANSFER">TRANSFER (Bin → Bin)</option>
+            <option value="TRANSFER">TRANSFER (Bin to Bin)</option>
             <option value="ADJUST">ADJUST (Physical Count)</option>
           </select>
         </div>
@@ -491,9 +491,9 @@ export async function openItemDrawer(ctx, itemId) {
       <div class="panel-body">
         <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
           ${(it.aliases || []).map((al) => `
-            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border:1px solid var(--border-subtle);border-radius:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border:1px solid var(--border-subtle);border-radius:2px;">
               <div><span class="mono" style="font-weight:700;">${escHtml(al.code)}</span> <span class="badge badge-muted">${escHtml(al.alias_type)}</span></div>
-              <button type="button" class="btn btn-sm btn-ghost" data-del-alias="${al.id}">✕</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-del-alias="${al.id}">Delete</button>
             </div>
           `).join('') || `<div class="text-small text-muted">${escHtml(i18n.t('common.noData'))}</div>`}
         </div>
@@ -519,7 +519,7 @@ export async function openItemDrawer(ctx, itemId) {
               <tr>
                 <td><span class="badge badge-${escHtml(tx.tx_type)}">${escHtml(tx.tx_type)}</span></td>
                 <td class="num" style="font-weight:700;">${escHtml(tx.delta_text || tx.quantity_text)}</td>
-                <td class="num text-muted">→ ${escHtml(tx.balance_after_text)}</td>
+                <td class="num text-muted">${escHtml(tx.balance_after_text)}</td>
                 <td class="text-small text-muted">${escHtml(tx.reason)}<br>${escHtml(i18n.formatDateTime(tx.created_at))}</td>
               </tr>
             `).join('') || `<tr><td colspan="4" class="text-muted">${escHtml(i18n.t('common.noData'))}</td></tr>`}
@@ -644,7 +644,7 @@ function renderAttrRow(k, v) {
     <div class="attr-row" style="display:flex;gap:6px;align-items:center;">
       <input type="text" class="attr-k mono" value="${escHtml(k)}" placeholder="Key (e.g. voltage)" style="flex:1;">
       <input type="text" class="attr-v" value="${escHtml(v)}" placeholder="Value (e.g. 3.3V)" style="flex:1;">
-      <button type="button" class="btn btn-sm btn-ghost attr-rm-btn">✕</button>
+      <button type="button" class="btn btn-sm btn-ghost attr-rm-btn">Remove</button>
     </div>
   `;
 }

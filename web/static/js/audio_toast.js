@@ -112,7 +112,7 @@ class ToastManager {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'btn btn-sm btn-ghost';
-    closeBtn.textContent = '×';
+    closeBtn.textContent = 'Close';
     closeBtn.addEventListener('click', () => toast.remove());
     actions.appendChild(closeBtn);
 

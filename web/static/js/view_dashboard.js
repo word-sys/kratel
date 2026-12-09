@@ -157,7 +157,7 @@ export async function renderDashboard(container, ctx) {
       <div class="panel">
         <div class="panel-header">
           <h3 class="panel-title">${escHtml(i18n.t('dash.recentActivity'))}</h3>
-          <button type="button" class="btn btn-sm btn-ghost" id="dash-view-all-ledger-btn">→ ${escHtml(i18n.t('nav.ledger'))}</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="dash-view-all-ledger-btn">${escHtml(i18n.t('nav.ledger'))}</button>
         </div>
         <div class="table-wrap">
           <table class="data-table">

@@ -63,8 +63,8 @@ func TestEmptyOverridesFallback(t *testing.T) {
 	BuildDate = ""
 
 	info := Get()
-	if info.Version != "1.0.0" {
-		t.Errorf("expected fallback Version '1.0.0', got %q", info.Version)
+	if info.Version != "1.0.1" {
+		t.Errorf("expected fallback Version '1.0.1', got %q", info.Version)
 	}
 	if info.Commit != "dev" {
 		t.Errorf("expected fallback Commit 'dev', got %q", info.Commit)

@@ -24,7 +24,7 @@ const VIEW_RENDERERS = {
 
 const appContext = {
   currentView: localStorage.getItem('kratel_view') || 'dashboard',
-  theme: localStorage.getItem('kratel_theme') || 'dark',
+  theme: localStorage.getItem('kratel_theme') || 'light',
   settings: { currency: 'USD', default_unit: 'pcs', label_layout: 'thermal_50x25', audio_enabled: true },
   network: { lan_mode: false },
   locations: [],
@@ -89,7 +89,7 @@ const appContext = {
     }
     const themeBtn = document.getElementById('theme-toggle-btn');
     if (themeBtn) {
-      themeBtn.textContent = this.theme === 'dark' ? `☀ ${i18n.t('app.themeLight')}` : `☾ ${i18n.t('app.themeDark')}`;
+      themeBtn.textContent = this.theme === 'dark' ? i18n.t('app.themeLight') : i18n.t('app.themeDark');
     }
   },
 

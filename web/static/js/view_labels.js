@@ -75,7 +75,7 @@ export async function renderLabels(container, ctx) {
 
           <input type="text" id="lbl-picker-filter" placeholder="Search items, bins, or kits to add…" style="width:100%;margin-bottom:10px;">
 
-          <div style="max-height:360px;overflow-y:auto;border:1px solid var(--border-subtle);border-radius:8px;">
+          <div style="max-height:360px;overflow-y:auto;border:1px solid var(--border-subtle);border-radius:2px;">
             <table class="data-table">
               <tbody id="lbl-picker-body">
                 ${items.map((it) => `
@@ -169,7 +169,7 @@ export async function renderLabels(container, ctx) {
           <input type="number" min="1" max="500" value="${entry.copies}" class="mono lbl-copy-input" data-q-idx="${idx}" style="width:74px;">
         </td>
         <td style="text-align:end;width:48px;">
-          <button type="button" class="btn btn-sm btn-ghost" data-q-rm="${idx}">✕</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-q-rm="${idx}">Remove</button>
         </td>
       </tr>
     `).join('');

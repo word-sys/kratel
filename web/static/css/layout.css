@@ -14,7 +14,6 @@ body {
   font-size: 14px;
   line-height: 1.45;
   min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
 }
 
 .app-shell {
@@ -32,7 +31,7 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-block: var(--space-2);
+  padding-block: 6px;
   padding-inline: var(--space-5);
   background: var(--bg-surface);
   border-block-end: 1px solid var(--border-subtle);
@@ -51,7 +50,7 @@ body {
   justify-content: center;
   inline-size: 32px;
   block-size: 32px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   background: var(--accent);
   color: var(--text-inverse);
   font-family: var(--font-mono);
@@ -63,7 +62,6 @@ body {
 .brand-title {
   font-weight: 700;
   font-size: 16px;
-  letter-spacing: -0.01em;
 }
 
 .brand-sub {
@@ -88,7 +86,6 @@ body {
   border-block-end: 1px solid var(--border-strong);
   padding-block: var(--space-2);
   padding-inline: var(--space-5);
-  box-shadow: var(--shadow-sm);
 }
 
 .scandock-form {
@@ -102,7 +99,7 @@ body {
   display: inline-flex;
   background: var(--bg-input);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border-radius: 0;
   padding: 2px;
   gap: 2px;
 }
@@ -133,7 +130,7 @@ body {
   color: var(--text-muted);
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-radius: 4px;
+  border-radius: 0;
   padding-block: 1px;
   padding-inline: 5px;
   pointer-events: none;
@@ -157,7 +154,7 @@ body {
 .nav-bar {
   display: flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 0;
   padding-block: var(--space-2);
   padding-inline: var(--space-5);
   background: var(--bg-surface);
@@ -169,7 +166,7 @@ body {
 .main-content {
   flex: 1;
   inline-size: 100%;
-  max-inline-size: 1520px;
+  max-inline-size: 1360px;
   margin-inline: auto;
   padding-block: var(--space-5);
   padding-inline: var(--space-5);
@@ -188,7 +185,6 @@ body {
   margin: 0;
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.015em;
 }
 
 /* Responsive Grids */

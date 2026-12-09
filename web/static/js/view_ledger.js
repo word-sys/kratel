@@ -89,7 +89,7 @@ export async function renderLedger(container, ctx) {
 
     tbody.innerHTML = txs.map((tx) => {
       const flow = tx.tx_type === 'TRANSFER'
-        ? `${tx.from_location_code || '?'} → ${tx.to_location_code || '?'}`
+        ? `${tx.from_location_code || '?'} to ${tx.to_location_code || '?'}`
         : (tx.to_location_code || tx.from_location_code || 'MAIN');
 
       return `
@@ -115,7 +115,7 @@ export async function renderLedger(container, ctx) {
               : tx.undone
                 ? `<span class="badge badge-muted">${escHtml(i18n.t('led.undone'))}</span>`
                 : tx.reference_tx_id
-                  ? `<span class="text-small text-muted mono">↩ #${tx.reference_tx_id}</span>`
+                  ? `<span class="text-small text-muted mono">Reverses #${tx.reference_tx_id}</span>`
                   : ''}
           </td>
         </tr>
@@ -190,7 +190,7 @@ async function openMovementModal(ctx) {
         <select name="tx_type" id="led-m-type" style="width:100%;">
           <option value="IN">IN (Restock)</option>
           <option value="OUT">OUT (Consume / Issue)</option>
-          <option value="TRANSFER">TRANSFER (Bin → Bin)</option>
+          <option value="TRANSFER">TRANSFER (Bin to Bin)</option>
           <option value="ADJUST">ADJUST (Physical Audit)</option>
         </select>
       </div>

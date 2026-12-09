@@ -22,7 +22,7 @@ export async function renderCSV(container, ctx) {
       <div class="panel-body">
         <div class="toolbar">
           <label class="btn" style="cursor:pointer;">
-            📄 ${escHtml(i18n.t('csv.uploadFile'))}
+            ${escHtml(i18n.t('csv.uploadFile'))}
             <input type="file" id="csv-file-input" accept=".csv,.tsv,.txt" class="hidden">
           </label>
           <button type="button" class="btn btn-primary" id="csv-analyze-btn">${escHtml(i18n.t('csv.analyze'))}</button>
@@ -45,10 +45,10 @@ export async function renderCSV(container, ctx) {
       </div>
       <div class="panel-body">
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn" data-exp="items">⬇ ${escHtml(i18n.t('csv.exportItems'))}</button>
-          <button type="button" class="btn" data-exp="stock_levels">⬇ ${escHtml(i18n.t('csv.exportStock'))}</button>
-          <button type="button" class="btn" data-exp="transactions">⬇ ${escHtml(i18n.t('csv.exportLedger'))}</button>
-          <button type="button" class="btn" data-exp="reorder">⬇ ${escHtml(i18n.t('csv.exportReorder'))}</button>
+          <button type="button" class="btn" data-exp="items">${escHtml(i18n.t('csv.exportItems'))}</button>
+          <button type="button" class="btn" data-exp="stock_levels">${escHtml(i18n.t('csv.exportStock'))}</button>
+          <button type="button" class="btn" data-exp="transactions">${escHtml(i18n.t('csv.exportLedger'))}</button>
+          <button type="button" class="btn" data-exp="reorder">${escHtml(i18n.t('csv.exportReorder'))}</button>
         </div>
       </div>
     </div>
@@ -237,7 +237,7 @@ function renderMapperSection(section, ctx) {
 
 function renderImportSummary(r) {
   return `
-    <div style="padding:12px;border-radius:8px;background:var(--bg-elevated);border:1px solid ${r.dry_run ? 'var(--accent)' : 'var(--color-in)'};">
+    <div style="padding:12px;border-radius:2px;background:var(--bg-elevated);border:1px solid ${r.dry_run ? 'var(--accent)' : 'var(--color-in)'};">
       <div style="font-weight:700;margin-bottom:8px;">
         ${r.dry_run ? 'Dry-Run Validation Preview (Zero DB Changes Made)' : 'Import Committed Successfully'}
       </div>

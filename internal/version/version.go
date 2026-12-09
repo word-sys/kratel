@@ -19,7 +19,7 @@ const (
 
 var (
 	// Version is the semantic release version; overridable at link time via -ldflags.
-	Version = "1.0.0"
+	Version = "1.0.1"
 	// Commit is the git revision hash; overridable at link time via -ldflags.
 	Commit = "dev"
 	// BuildDate is the RFC3339 build timestamp; overridable at link time via -ldflags.
@@ -44,7 +44,7 @@ type Info struct {
 func Get() Info {
 	v := strings.TrimSpace(Version)
 	if v == "" {
-		v = "1.0.0"
+		v = "1.0.1"
 	}
 	c := strings.TrimSpace(Commit)
 	if c == "" {

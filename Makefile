@@ -1,6 +1,6 @@
 APP := kratel
 PKG := ./cmd/kratel
-VERSION ?= 1.0.0
+VERSION ?= 1.0.1
 COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "dev")
 BUILD_DATE := $(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS := -s -w -X github.com/word-sys/kratel/internal/version.Version=$(VERSION) -X github.com/word-sys/kratel/internal/version.Commit=$(COMMIT) -X github.com/word-sys/kratel/internal/version.BuildDate=$(BUILD_DATE)
