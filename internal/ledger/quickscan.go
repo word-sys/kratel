@@ -58,13 +58,13 @@ type QuickScanResult struct {
 var kitScanHook func(s *Service, ctx context.Context, kitCode string, in QuickScanInput) (*QuickScanResult, bool, error)
 
 // QuickScan processes a barcode or SKU scan from the Persistent Global Quick-Scan Bar in sub-10ms.
-// 1. If the code is a location label ("LOC:A-01-B3"), it returns LOCATION_SWITCHED so the UI
-//    hands-free switches the active bin.
-// 2. If the code matches a BOM/Repair Kit ("KIT:..." or kit barcode), it executes the kit movement.
-// 3. If the code matches an item (by Barcode, SKU, or ItemAlias), it executes the requested
-//    IN / OUT / LOOKUP / TRANSFER / ADJUST operation and returns a one-click Undo handle.
-// 4. If the code is unknown, it returns UNKNOWN_BARCODE with SuggestedSKU so the UI opens
-//    "Unknown barcode — Create new item?" pre-filled.
+//  1. If the code is a location label ("LOC:A-01-B3"), it returns LOCATION_SWITCHED so the UI
+//     hands-free switches the active bin.
+//  2. If the code matches a BOM/Repair Kit ("KIT:..." or kit barcode), it executes the kit movement.
+//  3. If the code matches an item (by Barcode, SKU, or ItemAlias), it executes the requested
+//     IN / OUT / LOOKUP / TRANSFER / ADJUST operation and returns a one-click Undo handle.
+//  4. If the code is unknown, it returns UNKNOWN_BARCODE with SuggestedSKU so the UI opens
+//     "Unknown barcode — Create new item?" pre-filled.
 func (s *Service) QuickScan(ctx context.Context, in QuickScanInput) (*QuickScanResult, error) {
 	code := strings.TrimSpace(in.Code)
 	if code == "" {

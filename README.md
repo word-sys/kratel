@@ -4,6 +4,10 @@
 
 **Kratel** ships as a single self-contained **10.1 MiB executable** backed by a single portable **SQLite `.db` file (WAL + FTS5)**. Download or build one binary, launch it, import an Excel/CSV spreadsheet (or paste directly with `Ctrl+V`), and start scanning barcodes with any standard USB scanner or smartphone on your local Wi-Fi—no Docker, no Python/Node runtimes, no cloud accounts, and no internet required.
 
+| Light theme | Dark theme |
+| :---: | :---: |
+| ![Kratel dashboard in light theme](docs/screenshots/dashboard.png) | ![Kratel dashboard in dark theme](docs/screenshots/dashboard-dark.png) |
+
 ---
 
 ## Key Capabilities
@@ -118,9 +122,17 @@ make cross-build
 # Run unit & integration tests with Go race detector
 make test-race
 
+# Run browser smoke tests for onboarding, CSV import, and barcode scanning
+make build
+npm ci
+npx playwright install chromium
+npm run test:browser
+
 # Run 50,000-SKU / 500,000-transaction scale benchmark
 make bench
 ```
+
+Node.js and Playwright are needed only for browser smoke tests; they are not required to build or run Kratel.
 
 ---
 

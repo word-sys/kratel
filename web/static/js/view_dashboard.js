@@ -5,19 +5,56 @@ import { audio, toasts } from './audio_toast.js';
 export async function renderDashboard(container, ctx) {
   const dash = await api.dashboard();
 
-  const isEmpty = dash.total_active_items === 0 && dash.total_archived_items === 0;
-  const heroHtml = isEmpty
+  const hasItems = dash.total_active_items > 0 || dash.total_archived_items > 0;
+  const hasStock = Number(dash.total_stock_units_millis || 0) > 0;
+  const setupGuideHtml = !hasItems || !hasStock
     ? `
-      <div class="hero-banner">
-        <div style="max-width:680px;">
-          <h2 style="margin:0 0 6px 0;font-size:18px;">${escHtml(i18n.t('dash.emptyTitle'))}</h2>
-          <p class="text-muted" style="margin:0;">${escHtml(i18n.t('dash.emptyDesc'))}</p>
+      <section class="panel setup-guide" aria-labelledby="dash-setup-title">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title" id="dash-setup-title">${escHtml(i18n.t('dash.setupTitle'))}</h2>
+            <p class="text-muted setup-intro">${escHtml(i18n.t('dash.setupIntro'))}</p>
+          </div>
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" id="dash-load-demo-btn">${escHtml(i18n.t('dash.loadDemo'))}</button>
-          <button type="button" class="btn" id="dash-go-csv-btn">${escHtml(i18n.t('dash.importCsv'))}</button>
+        <ol class="setup-steps">
+          <li class="setup-step ${hasItems ? 'complete' : ''}">
+            <span class="setup-step-number" aria-hidden="true">1</span>
+            <div class="setup-step-copy">
+              <h3>${escHtml(i18n.t('dash.setupItemsTitle'))}</h3>
+              <p class="text-muted">${escHtml(i18n.t('dash.setupItemsDesc'))}</p>
+              ${hasItems ? `<span class="setup-step-status">${escHtml(i18n.t('dash.setupComplete'))}</span>` : ''}
+            </div>
+            <div class="setup-step-actions">
+              <button type="button" class="btn btn-primary" id="dash-go-csv-btn">${escHtml(i18n.t('dash.importCsv'))}</button>
+              <button type="button" class="btn" id="dash-go-catalog-btn">${escHtml(i18n.t('dash.setupOpenCatalog'))}</button>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="setup-step-number" aria-hidden="true">2</span>
+            <div class="setup-step-copy">
+              <h3>${escHtml(i18n.t('dash.setupStockTitle'))}</h3>
+              <p class="text-muted">${escHtml(i18n.t('dash.setupStockDesc'))}</p>
+            </div>
+            <div class="setup-step-actions">
+              <button type="button" class="btn" id="dash-start-stockin-btn">${escHtml(i18n.t('dash.setupStockAction'))}</button>
+            </div>
+          </li>
+          <li class="setup-step">
+            <span class="setup-step-number" aria-hidden="true">3</span>
+            <div class="setup-step-copy">
+              <h3>${escHtml(i18n.t('dash.setupLocationsTitle'))}</h3>
+              <p class="text-muted">${escHtml(i18n.t('dash.setupLocationsDesc'))}</p>
+            </div>
+            <div class="setup-step-actions">
+              <button type="button" class="btn" id="dash-go-locations-btn">${escHtml(i18n.t('nav.locations'))}</button>
+            </div>
+          </li>
+        </ol>
+        <div class="setup-demo">
+          <span class="text-muted">${escHtml(i18n.t('dash.setupDemoText'))}</span>
+          <button type="button" class="btn" id="dash-load-demo-btn">${escHtml(i18n.t('dash.loadDemo'))}</button>
         </div>
-      </div>`
+      </section>`
     : '';
 
   const lowQueueRows = (dash.low_stock_queue || []).slice(0, 12).map((r) => `
@@ -99,7 +136,7 @@ export async function renderDashboard(container, ctx) {
     : '';
 
   container.innerHTML = `
-    ${heroHtml}
+    ${setupGuideHtml}
     <div class="kpi-grid">
       <div class="kpi-card">
         <div class="kpi-label">${escHtml(i18n.t('dash.totalSkus'))}</div>
@@ -191,6 +228,24 @@ export async function renderDashboard(container, ctx) {
   const csvBtn = container.querySelector('#dash-go-csv-btn');
   if (csvBtn) {
     csvBtn.addEventListener('click', () => ctx.navigate('csv'));
+  }
+
+  const catalogBtn = container.querySelector('#dash-go-catalog-btn');
+  if (catalogBtn) {
+    catalogBtn.addEventListener('click', () => ctx.navigate('catalog'));
+  }
+
+  const stockInBtn = container.querySelector('#dash-start-stockin-btn');
+  if (stockInBtn) {
+    stockInBtn.addEventListener('click', () => {
+      ctx.quickScan.setMode('IN');
+      ctx.quickScan.focusInput();
+    });
+  }
+
+  const locationsBtn = container.querySelector('#dash-go-locations-btn');
+  if (locationsBtn) {
+    locationsBtn.addEventListener('click', () => ctx.navigate('locations'));
   }
 
   container.querySelector('#dash-export-reorder-btn').addEventListener('click', () => api.exportCSV('reorder', true));
